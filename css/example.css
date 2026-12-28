@@ -1,0 +1,645 @@
+/* ==========================================================================
+   C2C WEBSITE STYLES: ANNOTATED VERSION
+
+   DESIGN PRINCIPLES BEHIND THIS FILE
+   1. Restraint. Two brand blues + neutrals, one accent used sparingly.
+      Modern sites look "clean" mostly because they use FEW colors.
+   2. Whitespace. Big gaps between sections (4-6rem) make the page feel
+      calm and premium. Cramped spacing is the #1 thing that looks amateur.
+   3. Hierarchy. Every section follows the same pattern:
+      small label (eyebrow) -> big heading -> muted body text -> action.
+      Repeating one pattern makes the whole site feel designed.
+   4. Soft shapes. Rounded corners (16px), pill buttons, light shadows.
+      Sharp corners + heavy shadows read as "2010".
+   5. Subtle motion. Hover effects lift or slide by 2-4px over 0.2s.
+      Enough to feel alive, not enough to distract.
+   6. Mobile first. Base styles are for phones; media queries at the
+      bottom add the desktop layout.
+   ========================================================================== */
+
+
+/* ===== 1. Variables =====
+   Every color, size, and spacing value lives here once.
+   Everywhere else uses var(--name), so a design change = one edit. */
+:root {
+    /* --- Palette: literal names, what the color IS --- */
+    --duke-navy: #012169;        /* Official Duke navy. Darkest, highest contrast (15:1 on white). */
+    --carolina-blue: #4B9CD3;    /* Official UNC blue. Low contrast (3:1), so decoration only. */
+    --duke-royal: #00539B;       /* Duke's brighter blue. Readable (7.7:1), used for links and accents. */
+    --midpoint-blue: #265F9E;    /* Halfway between navy and Carolina. Spare color for later. */
+    --color-accent: #F2A541;     /* Warm amber. Used once (volunteer badge) to break up all the blue. */
+
+    /* --- Roles: what the color DOES ---
+       Components use these names, not the literal ones above.
+       If the team changes the brand color, only these lines change. */
+    --color-primary: var(--duke-navy);       /* Headings, primary button, CTA box. */
+    --color-secondary: var(--carolina-blue); /* Nav underline, hero circle. */
+    --color-text: #1F2933;       /* Body text. Very dark blue-gray: softer than pure black,
+                                    and the slight blue tint harmonizes with the palette. */
+    --color-muted: #52606D;      /* Secondary text (subtitles, card text). Lighter so headings
+                                    stand out, but still passes the 4.5:1 contrast rule. */
+    --color-bg: #ffffff;         /* Page background. */
+    --color-light: #F4F7FB;      /* Very pale cool gray. Alternating section backgrounds + footer.
+                                    It's tinted blue instead of neutral gray so it matches the brand. */
+    --color-tint: #E8F1FA;       /* Pale blue. Icon badge backgrounds and button hover. */
+    --color-border: #E1E7EF;     /* Hairline borders. Just visible enough to separate things. */
+
+    /* --- Fonts --- */
+    /* Plus Jakarta Sans is loaded from Google Fonts in the HTML <head>.
+       It's a geometric sans-serif: clean like modern tech sites, but with
+       rounder letters that feel friendly, which suits a community org.
+       The names after it are fallbacks if the font fails to load. */
+    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: var(--font-body);  /* Same font for headings; hierarchy comes from size + weight. */
+
+    /* --- Spacing scale ---
+       A fixed set of sizes, each roughly double the last. Using only these
+       values (instead of random 13px, 27px...) is what makes spacing look
+       consistent across the page. rem = relative to browser font size (16px). */
+    --space-sm: 0.5rem;   /*  8px: tiny gaps, e.g. eyebrow to heading */
+    --space-md: 1rem;     /* 16px: default gap between related items */
+    --space-lg: 2rem;     /* 32px: gap between groups, card padding */
+    --space-xl: 4rem;     /* 64px: section padding on phones */
+    --space-2xl: 6rem;    /* 96px: section padding on desktop */
+
+    /* --- Shape --- */
+    --radius: 16px;       /* Corner rounding for cards. Large radius = modern, soft look. */
+    --shadow: 0 10px 30px rgba(1, 33, 105, 0.08);
+    /* Shadow anatomy: x-offset 0, y-offset 10px (light from above),
+       blur 30px (very soft), color = navy at 8% opacity.
+       A tinted shadow looks more natural than a gray/black one. */
+
+    --max-width: 1150px;  /* Widest the content gets. Keeps lines readable on big monitors. */
+}
+
+
+/* ===== 2. Base / reset =====
+   Neutralizes browser defaults so every element starts predictable. */
+
+/* Width includes padding and border. Without this, width: 100% plus
+   padding overflows its parent. Applied to everything, including pseudo-elements. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Browsers add margins to these elements by default. Removing them means
+   all spacing comes from our own rules, so nothing surprises us. */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+    margin: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;     /* Space between lines of body text. 1.5-1.7 is the readable range. */
+}
+
+/* All headings share the brand color and a tighter line-height.
+   Big text needs LESS line spacing than body text, or it looks gappy. */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    line-height: 1.15;
+}
+
+img {
+    max-width: 100%;      /* Images shrink to fit small screens instead of overflowing. */
+    display: block;       /* Removes the small gap browsers leave under inline images. */
+}
+
+a {
+    color: var(--color-primary);  /* Links use brand navy instead of default bright blue. */
+}
+
+
+/* ===== 3. Layout ===== */
+
+/* THE KEY LAYOUT PATTERN OF THIS SITE:
+   <section> = full-width stripe (can have a background color edge to edge)
+   .container = centered column inside it, capped at --max-width.
+   Every section in the HTML is built as section > .container. */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;                  /* auto left/right margins center a block element. */
+    padding: 0 var(--space-md);      /* Side padding so text never touches the screen edge on phones. */
+}
+
+/* Vertical breathing room for every section. Consistent padding
+   gives the page a steady rhythm as you scroll. */
+.section {
+    padding: var(--space-xl) 0;
+}
+
+/* Alternate background for sections that need separation (Partners).
+   A slight color change separates sections without needing borders or lines. */
+.section-tint {
+    background-color: var(--color-light);
+}
+
+/* "Eyebrow": the small uppercase label above a heading (e.g. "WHAT WE DO").
+   A very common pattern on modern sites. It tells readers what the section
+   is about before the big heading, and adds a layer of hierarchy. */
+.eyebrow {
+    font-size: 0.8rem;               /* Small... */
+    font-weight: 700;                /* ...but bold so it isn't lost. */
+    letter-spacing: 0.08em;          /* Uppercase text needs extra spacing to stay readable. */
+    text-transform: uppercase;       /* Written normally in HTML; CSS makes it caps.
+                                        Screen readers then read it as words, not letters. */
+    color: var(--duke-royal);
+    margin-bottom: var(--space-sm);  /* Small gap: the eyebrow "belongs" to the heading below. */
+}
+
+.section-title {
+    font-size: 1.9rem;               /* Phone size; desktop size is in the media query. */
+    max-width: 20ch;                 /* ch = width of the "0" character. Limits the heading to
+                                        about 20 characters per line so it breaks into a
+                                        nice 2-line shape instead of one long line. */
+    margin-bottom: var(--space-lg);
+}
+
+
+/* ===== 4. Components ===== */
+
+/* --- Header --- */
+.site-header {
+    position: sticky;                /* Scrolls normally until it hits the top, then sticks.
+                                        Keeps navigation always reachable. */
+    top: 0;                          /* Where it sticks: the very top of the screen. */
+    z-index: 10;                     /* Stacking order. Higher = on top. Keeps the header
+                                        above cards and other content that scrolls under it. */
+    background-color: rgba(255, 255, 255, 0.92);  /* White at 92% opacity: content behind
+                                                     shows through very slightly. */
+    backdrop-filter: blur(8px);      /* Blurs what's behind the header: the "frosted glass"
+                                        effect used by Apple and many modern sites. */
+    border-bottom: 1px solid var(--color-border);  /* Hairline separates header from page. */
+}
+
+/* The header's container. Logo left, nav right. */
+.header-inner {
+    display: flex;
+    justify-content: space-between;  /* Pushes logo and nav to opposite ends. */
+    align-items: center;             /* Vertically centers them on one line. */
+    flex-wrap: wrap;                 /* On narrow screens, nav drops below the logo. */
+    gap: var(--space-md);
+    padding-top: var(--space-md);    /* Only top/bottom here; .container already handles sides. */
+    padding-bottom: var(--space-md);
+}
+
+.logo img {
+    height: 56px;                    /* Fix the height... */
+    width: auto;                     /* ...and let width follow, so the logo never stretches. */
+}
+
+/* --- Nav --- */
+.site-nav ul {
+    list-style: none;                /* Removes bullet points. */
+    padding: 0;                      /* Removes the default left indent of lists. */
+    display: flex;                   /* Puts the links in a row. */
+    flex-wrap: wrap;                 /* Lets links wrap onto a second line on small screens. */
+    gap: var(--space-sm) var(--space-lg);  /* Two values: row gap (8px), column gap (32px). */
+}
+
+/* The ">" means direct children only. This targets the top-level nav links
+   but NOT links inside future dropdown menus, which will be nested deeper. */
+.site-nav > ul > li > a {
+    position: relative;              /* Makes this link the reference point for the
+                                        absolutely positioned ::after underline below. */
+    text-decoration: none;           /* Remove default underline; we draw our own. */
+    color: var(--color-text);
+    font-weight: 500;                /* Medium weight: slightly firmer than body text. */
+    font-size: 0.95rem;              /* A touch smaller than body so 7 links fit on one row. */
+    transition: color 0.2s ease;     /* Color fades over 0.2s instead of snapping. */
+}
+
+/* The sliding underline. ::after creates an invisible extra element
+   inside each link that we style as a thin bar. */
+.site-nav > ul > li > a::after {
+    content: "";                     /* Required, or ::after doesn't exist. Empty = no text. */
+    position: absolute;              /* Positioned relative to the link (see position: relative above). */
+    left: 0;                         /* Starts at the link's left edge... */
+    bottom: -6px;                    /* ...6px below the text baseline. */
+    width: 0;                        /* Starts invisible (zero width). */
+    height: 3px;                     /* Bar thickness. */
+    border-radius: 3px;              /* Rounded ends on the bar. A small detail that looks polished. */
+    background-color: var(--color-secondary);  /* Carolina blue: decoration, so low contrast is fine. */
+    transition: width 0.2s ease;     /* Animates the width change = the "slide in" effect. */
+}
+
+/* Three states share the same look:
+   :hover          = mouse over the link
+   :focus-visible  = keyboard user tabbed to it (accessibility)
+   [aria-current]  = this is the page you're on (set in the HTML) */
+.site-nav > ul > li > a:hover,
+.site-nav > ul > li > a:focus-visible,
+.site-nav > ul > li > a[aria-current="page"] {
+    color: var(--color-primary);     /* Text darkens to navy. */
+}
+
+.site-nav > ul > li > a:hover::after,
+.site-nav > ul > li > a:focus-visible::after,
+.site-nav > ul > li > a[aria-current="page"]::after {
+    width: 100%;                     /* Underline grows to full link width. */
+}
+
+/* --- Buttons ---
+   Two-class system: .btn holds shared shape and behavior;
+   .btn-primary / .btn-secondary / .btn-light only set colors.
+   So in HTML: class="btn btn-primary". */
+.btn {
+    display: inline-flex;            /* Flex lets the text and arrow icon line up neatly... */
+    align-items: center;             /* ...vertically centered... */
+    gap: 0.5rem;                     /* ...with a fixed gap between them. */
+    padding: 0.85rem 1.5rem;         /* Generous padding = easy to tap on phones (44px+ tall). */
+    border-radius: 999px;            /* A huge radius on a short box = fully rounded "pill" shape. */
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid transparent;   /* Invisible border on ALL buttons, so the outlined
+                                        secondary button (which has a visible border) ends up
+                                        exactly the same size as the filled one. */
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);     /* Lifts the button 2px on hover: feels "pressable". */
+}
+
+.btn .ti {                           /* The arrow icon inside a button. */
+    transition: transform 0.2s ease;
+}
+
+.btn:hover .ti {
+    transform: translateX(3px);      /* Arrow nudges right on hover, hinting "go forward". */
+}
+
+/* Primary = the ONE main action per section. Filled, high contrast. */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--duke-royal);  /* Slightly brighter blue on hover. */
+}
+
+/* Secondary = the alternative action. Outlined, so it doesn't compete with primary. */
+.btn-secondary {
+    border-color: var(--color-primary);   /* Makes the invisible 2px border visible. */
+    color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-tint);  /* Pale blue fill on hover. */
+}
+
+/* Light = for use on dark backgrounds (the navy CTA box). */
+.btn-light {
+    background-color: #fff;
+    color: var(--color-primary);
+}
+
+/* --- Icon badge ---
+   Rounded square with a pale background behind an icon.
+   A bare icon looks thin; a badge gives it visual weight and a consistent size. */
+.icon-badge {
+    display: inline-flex;            /* Flex is the easiest way to center something... */
+    align-items: center;             /* ...vertically... */
+    justify-content: center;         /* ...and horizontally. */
+    flex-shrink: 0;                  /* Never squish the badge when it sits in a flex row. */
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;             /* Slightly less round than cards: nested shapes look
+                                        best when the inner radius is a bit smaller. */
+    background-color: var(--color-tint);
+    color: var(--duke-royal);        /* Icons are a font, so color sets the icon color... */
+    font-size: 1.5rem;               /* ...and font-size sets the icon size. */
+}
+
+/* Warm variant for variety (used on the "Duke + UNC" hero card). */
+.icon-badge-accent {
+    background-color: #FDF0DC;       /* Very pale amber. */
+    color: #9A5B00;                  /* Dark amber: the pale accent would be too light to see. */
+}
+
+/* --- Hero --- */
+.hero {
+    /* Gradient from pale blue at the top to white at the bottom.
+       The hero gets a subtle tint, and it fades smoothly into the white
+       section below with no hard edge. */
+    background: linear-gradient(180deg, var(--color-light) 0%, #fff 100%);
+    padding: var(--space-xl) 0;
+    overflow: hidden;                /* Anything sticking outside the hero gets clipped,
+                                        e.g. the decorative circle on small screens. */
+}
+
+/* Grid with ONE column on phones (text stacked above visual).
+   The desktop media query changes this to two columns. */
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1fr;      /* fr = fraction of available space. 1fr = all of it. */
+    gap: var(--space-xl);
+    align-items: center;             /* Vertically centers text and visual against each other. */
+}
+
+.hero h1 {
+    font-size: 2.6rem;               /* Phone size; desktop size is in the media query. */
+    font-weight: 800;                /* Extra bold: the headline should be the loudest thing. */
+    letter-spacing: -0.02em;         /* Large bold text looks better slightly tightened.
+                                        This is a common trick on modern landing pages. */
+    margin-bottom: var(--space-md);
+}
+
+/* The <em> part: "one home at a time." */
+.hero h1 em {
+    display: block;                  /* Forces it onto its own line, replacing your <br>. */
+    color: var(--duke-royal);        /* Second color creates contrast inside the headline. */
+    font-weight: 700;                /* Slightly lighter than the 800 above, for variety. */
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;               /* A bit bigger than body text: it's the hero's main explanation. */
+    color: var(--color-muted);       /* Muted so the headline stays dominant. */
+    max-width: 52ch;                 /* ~52 characters per line. Readable lines are 45-75 chars. */
+    margin-bottom: var(--space-lg);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;                 /* Buttons stack on very narrow screens. */
+    gap: var(--space-md);
+}
+
+/* --- Hero decorative visual ---
+   A placeholder until there's a real photo. It's built from three
+   absolutely positioned layers inside one relative box:
+   circle (back) + two floating cards (front). */
+.hero-visual {
+    position: relative;              /* The reference box for the absolute children below. */
+    min-height: 320px;               /* Absolute children don't take up space, so the box
+                                        needs its own height or it would collapse to 0. */
+}
+
+.hero-circle {
+    position: absolute;
+    inset: 0;                        /* Shorthand for top/right/bottom/left: 0. */
+    margin: auto;                    /* inset: 0 + margin: auto + a fixed size =
+                                        perfectly centered absolute element. */
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;              /* 50% radius on a square = circle. */
+    background-color: var(--carolina-blue);
+    opacity: 0.18;                   /* Faded way down so it's a soft backdrop, not a shape
+                                        that competes with the text. */
+}
+
+/* Shared style for both floating cards. */
+.hero-card {
+    position: absolute;
+    display: flex;                   /* Icon badge left, text right. */
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.25rem;
+    background-color: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);       /* The shadow makes the cards appear to float above the circle. */
+}
+
+/* Placing the two cards diagonally (top-left, bottom-right) and
+   overlapping the circle edges creates depth and movement.
+   Percentages keep the placement proportional at any width. */
+.hero-card-main {
+    top: 22%;
+    left: 8%;
+}
+
+.hero-card-float {
+    bottom: 16%;
+    right: 6%;
+}
+
+.hero-card-title {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.hero-card-text {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+/* --- Cards ("What we do") --- */
+.card-grid {
+    display: grid;
+    /* The most useful line of CSS Grid:
+       repeat(auto-fit, minmax(250px, 1fr))
+       = "fit as many columns as possible, each at least 250px wide,
+          then stretch them to share the leftover space equally."
+       Result: 3 columns on desktop, 2 on tablet, 1 on phone,
+       with NO media query needed. */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;          /* Stack icon, heading, text, link vertically. */
+    gap: var(--space-md);            /* Even spacing between all of them in one line. */
+    padding: var(--space-lg);
+    background-color: #fff;
+    border: 1px solid var(--color-border);  /* Border at rest, shadow on hover (below). */
+    border-radius: var(--radius);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);     /* Card lifts... */
+    box-shadow: var(--shadow);       /* ...and gains a shadow, as if rising off the page. */
+}
+
+.card h3 {
+    font-size: 1.25rem;
+}
+
+.card p {
+    color: var(--color-muted);
+}
+
+.card-link {
+    margin-top: auto;                /* In a column flexbox, margin-top: auto takes all the
+                                        leftover space above the link, pushing it to the
+                                        bottom. So links line up across cards even when
+                                        their paragraphs are different lengths. */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--duke-royal);
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Partners --- */
+.partners {
+    text-align: center;              /* Centers the eyebrow label. */
+}
+
+.partner-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;                 /* Pills wrap to new rows on small screens. */
+    justify-content: center;         /* Centers the pills, including on wrapped rows. */
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+/* Each partner as a white "pill" on the tinted section background.
+   Text pills are a clean stand-in until you have logo permission. */
+.partner-list li {
+    padding: 0.6rem 1.2rem;
+    background-color: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* --- Call to action ---
+   The only dark block on the page. Because everything else is light,
+   it instantly draws the eye: a deliberate "last stop" before the footer. */
+.cta {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    background-color: var(--color-primary);
+    border-radius: 24px;             /* Bigger radius than cards, since it's a bigger shape. */
+    color: #fff;
+}
+
+.cta h2 {
+    color: #fff;                     /* Overrides the navy heading color from the base styles. */
+    font-size: 1.9rem;
+    margin-bottom: var(--space-sm);
+}
+
+.cta p {
+    max-width: 50ch;
+    margin: 0 auto var(--space-lg);  /* auto left/right centers the narrowed paragraph. */
+    color: #D6E2F3;                  /* Soft blue-white: less harsh than pure white,
+                                        and keeps the heading as the brightest text. */
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: var(--color-light);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-lg) 0 var(--space-md);  /* Three values: top, left/right, bottom. */
+}
+
+/* Name/tagline left, social links right; stacks on narrow screens. */
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.footer-name {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.footer-tagline {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.footer-links a {
+    display: inline-flex;            /* Icon and text side by side... */
+    align-items: center;             /* ...vertically aligned... */
+    gap: 0.4rem;                     /* ...with a small gap. (Replaces margin-right on the icon.) */
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-links .ti {
+    font-size: 1.2rem;               /* Icon slightly bigger than the text so it reads clearly. */
+}
+
+.footer-copy {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-top: var(--space-lg);
+}
+
+
+/* ===== 5. Larger screens =====
+   Mobile-first: everything above is for phones.
+   These blocks only apply once the screen is at least the given width,
+   and they only override what needs to change. */
+
+/* Tablets and up (768px+): more breathing room, bigger section headings. */
+@media (min-width: 768px) {
+    .container {
+        padding: 0 var(--space-lg);  /* 32px side padding instead of 16px. */
+    }
+
+    .section {
+        padding: var(--space-2xl) 0; /* 96px between sections instead of 64px. */
+    }
+
+    .section-title,
+    .cta h2 {
+        font-size: 2.4rem;
+    }
+}
+
+/* Laptops and up (960px+): hero switches to two columns. */
+@media (min-width: 960px) {
+    .hero {
+        padding: var(--space-2xl) 0;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1.3fr 1fr;  /* Two columns: text gets 1.3 shares of the width,
+                                              the visual gets 1 share. The text is the priority,
+                                              so it gets more room. */
+    }
+
+    .hero h1 {
+        font-size: 3.4rem;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .hero-circle {
+        width: 380px;
+        height: 380px;
+    }
+}

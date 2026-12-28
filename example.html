@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<!-- Tells the browser this is modern HTML5. Always the first line. -->
+
+<html lang="en">
+<!-- lang="en" tells screen readers which language to pronounce, and helps search engines. -->
+
+    <head>
+        <!-- Everything in <head> is invisible setup information for the browser. -->
+
+        <meta charset="UTF-8">
+        <!-- Character encoding. Lets the page display any language's characters correctly,
+             which matters later if you add translated pages. -->
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Makes phones show the page at their real width instead of a zoomed-out desktop view.
+             Without this, your mobile-first CSS and media queries won't work on phones. -->
+
+        <title>C2C - Campus 2 Community</title>
+        <!-- Text shown in the browser tab and in Google search results. -->
+
+        <!-- ===== Font: Plus Jakarta Sans from Google Fonts =====
+             The two "preconnect" lines tell the browser to open a connection to Google's
+             servers early, so the font loads faster. The third line loads the font itself
+             in the weights the CSS uses: 400 regular, 500 medium, 600 semibold, 700 bold,
+             800 extra bold, plus italic 600/700 for the <em> in the headline.
+             Loading only the weights you use keeps the page fast. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap">
+
+        <!-- ===== Stylesheets =====
+             Order matters: when two rules conflict, the one loaded LATER wins.
+             So icons load first and your own styles.css loads last, letting you
+             override icon sizes and colors. -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+        <link rel="stylesheet" href="css/example.css">
+    </head>
+
+    <body>
+        <!-- Everything in <body> is visible on the page. -->
+
+        <!-- ===================================================================
+             HEADER
+             <header> is a semantic tag: it behaves like a <div> but tells screen
+             readers "this is the site header". Repeated on every page.
+             =================================================================== -->
+        <header class="site-header">
+            <!-- The header itself stretches full width (for its border and background).
+                 .container inside keeps the logo and nav aligned with the page content below. -->
+            <div class="container header-inner">
+
+                <!-- Logo links back to the home page from any page: a web convention. -->
+                <a href="index.html" class="logo">
+                    <img src="images/logo/logoTrans.png" alt="Campus 2 Community Logo">
+                    <!-- alt text is read aloud by screen readers and shown if the image fails. -->
+                </a>
+
+                <!-- <nav> marks the main navigation. aria-label names it for screen readers,
+                     which matters once the page has more than one nav (e.g. footer links). -->
+                <nav class="site-nav" aria-label="Main navigation">
+                    <!-- A nav is a list of links, so it uses <ul>/<li>.
+                         Screen readers announce "list, 7 items", which helps users. -->
+                    <ul>
+                        <li><a href="index.html" aria-current="page">Home</a></li>
+                        <!-- aria-current="page" marks the page you're on.
+                             Screen readers announce "current page", and the CSS uses it
+                             to keep the underline showing. On about.html, move this
+                             attribute to the About Us link instead. -->
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="healthpolicy.html">Health Policy</a></li>
+                        <li><a href="community-resources.html">Community Resources</a></li>
+                        <li><a href="home-visits.html">Home Visit Resources</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- <main> holds the content unique to this page. One per page.
+             Screen readers can jump straight to it, skipping the header. -->
+        <main>
+
+            <!-- ===================================================================
+                 HERO
+                 The first thing visitors see. Its job: say what C2C is in
+                 under 5 seconds, then point people to the next step.
+                 Structure: section (full-width background) > container > grid.
+                 =================================================================== -->
+            <section class="hero">
+                <div class="container hero-inner">
+                    <!-- hero-inner is a CSS grid: 1 column on phones,
+                         2 columns (text | visual) on laptops. -->
+
+                    <!-- LEFT COLUMN: the message -->
+                    <div class="hero-content">
+
+                        <p class="eyebrow">Student-led at Duke &amp; UNC</p>
+                        <!-- Eyebrow: small label above the headline. Answers "who" before
+                             the headline answers "what". &amp; is how you write "&" in HTML. -->
+
+                        <h1>Healthcare to home, <em>one home at a time.</em></h1>
+                        <!-- The page's ONE <h1>: its main heading for search engines and
+                             screen readers. The <em> part is styled onto its own line in a
+                             second color (see .hero h1 em in the CSS), so no <br> is needed.
+                             Keeping layout in CSS instead of HTML makes it easier to change. -->
+
+                        <p class="hero-subtitle">
+                            We bring personalized health education and care navigation
+                            into the homes of refugee and immigrant families across the Triangle.
+                        </p>
+                        <!-- Subtitle: one sentence for someone who's never heard of C2C.
+                             Adapted from your LinkedIn post. -->
+
+                        <div class="hero-buttons">
+                            <!-- Two buttons for your two main audiences:
+                                 people looking for help, and people learning about C2C.
+                                 Primary (filled) = the action you most want. -->
+                            <a href="community-resources.html" class="btn btn-primary">
+                                Find resources <i class="ti ti-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <!-- aria-hidden="true" hides the decorative arrow from screen readers,
+                                 since the text already says where the link goes. -->
+
+                            <!-- Secondary (outlined) = the alternative action. -->
+                            <a href="about.html" class="btn btn-secondary">Learn about us</a>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: decorative visual.
+                         A placeholder until you have a real photo of volunteers.
+                         aria-hidden="true" on the whole block because it only repeats
+                         information that's already in the text. -->
+                    <div class="hero-visual" aria-hidden="true">
+
+                        <div class="hero-circle"></div>
+                        <!-- Empty div styled as a big faded Carolina-blue circle (the backdrop). -->
+
+                        <!-- Floating card 1. Positioned top-left over the circle. -->
+                        <div class="hero-card hero-card-main">
+                            <span class="icon-badge"><i class="ti ti-home-heart"></i></span>
+                            <div>
+                                <p class="hero-card-title">Home visits</p>
+                                <p class="hero-card-text">Health education, in person</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating card 2. Positioned bottom-right, with the warm accent
+                             badge to break up all the blue. -->
+                        <div class="hero-card hero-card-float">
+                            <span class="icon-badge icon-badge-accent"><i class="ti ti-users"></i></span>
+                            <div>
+                                <p class="hero-card-title">Duke + UNC</p>
+                                <p class="hero-card-text">Student volunteers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================
+                 WHAT WE DO
+                 Three cards, one per main service. Each card links to the page
+                 that covers it, so the home page acts as a map of the site.
+                 =================================================================== -->
+            <section class="section">
+                <div class="container">
+                    <p class="eyebrow">What we do</p>
+                    <h2 class="section-title">Care that meets families where they are</h2>
+                    <!-- <h2> for section headings: the next level below the page's <h1>.
+                         Never skip levels (h1 -> h3), since screen reader users navigate by them. -->
+
+                    <!-- card-grid uses CSS Grid's auto-fit, so the cards go
+                         3 across -> 2 -> 1 automatically as the screen narrows. -->
+                    <div class="card-grid">
+
+                        <!-- <article> = a self-contained piece of content. A good fit for a card. -->
+                        <article class="card">
+                            <span class="icon-badge"><i class="ti ti-home-heart" aria-hidden="true"></i></span>
+                            <h3>Home visits</h3>
+                            <p>Trained student volunteers visit families at home to share health information in a comfortable setting.</p>
+                            <a href="home-visits.html" class="card-link">Home visit resources <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                            <!-- Link text says where it goes ("Home visit resources"), not
+                                 "Click here". Screen reader users often browse a list of links
+                                 out of context, so each link should make sense on its own. -->
+                        </article>
+
+                        <article class="card">
+                            <span class="icon-badge"><i class="ti ti-route" aria-hidden="true"></i></span>
+                            <h3>Care navigation</h3>
+                            <p>We help families understand and access the healthcare system, from finding a clinic to preparing for an appointment.</p>
+                            <a href="healthpolicy.html" class="card-link">Health policy <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                        </article>
+
+                        <article class="card">
+                            <span class="icon-badge"><i class="ti ti-map-pin" aria-hidden="true"></i></span>
+                            <h3>Community resources</h3>
+                            <p>Answer a few questions and find local resources matched to your needs across the Triangle.</p>
+                            <!-- This copy previews the interactive resource finder you'll build. -->
+                            <a href="community-resources.html" class="card-link">Explore resources <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================
+                 PARTNERS
+                 Builds trust: established organizations work with C2C.
+                 section-tint gives it a pale background to separate it from
+                 the white sections above and below.
+                 =================================================================== -->
+            <section class="section section-tint">
+                <div class="container partners">
+                    <p class="eyebrow">In partnership with</p>
+                    <!-- A list of names is still a list, so <ul>. The CSS turns each
+                         <li> into a pill. Swap for logos once partners give permission. -->
+                    <ul class="partner-list">
+                        <li>Church World Service</li>
+                        <li>World Relief Durham</li>
+                        <li>Lincoln Community Health Center</li>
+                        <li>Duke Health</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ===================================================================
+                 CALL TO ACTION (CTA)
+                 The page ends by asking visitors to do something. It's the only
+                 dark block on the page, so it stands out at the end of the scroll.
+                 =================================================================== -->
+            <section class="section">
+                <div class="container">
+                    <!-- The CTA is a box INSIDE the container (not a full-width stripe),
+                         so it has rounded corners and white space around it. -->
+                    <div class="cta">
+                        <h2>Want to get involved?</h2>
+                        <p>Whether you're a student, a partner organization, or a family looking for support, we'd love to hear from you.</p>
+                        <!-- btn-light: a white button, since navy-on-navy would be invisible. -->
+                        <a href="contact.html" class="btn btn-light">Get in touch <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ===================================================================
+             FOOTER
+             Repeated on every page. Name and tagline on the left, social links
+             on the right; stacks on phones.
+             =================================================================== -->
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <div class="footer-about">
+                    <p class="footer-name">Campus 2 Community</p>
+                    <p class="footer-tagline">Connecting communities to care across the Duke and UNC area.</p>
+                </div>
+
+                <div class="footer-links">
+                    <!-- Uncomment these when you have the email address and Instagram URL. -->
+                    <!-- <a href="mailto:EMAIL_HERE"><i class="ti ti-mail" aria-hidden="true"></i>Email</a> -->
+
+                    <!-- The icon is inside the <a>, so clicking the icon also opens the link.
+                         Spacing between icon and text comes from gap in the CSS, not spaces here. -->
+                    <a href="https://www.linkedin.com/company/campus-2-communityc2c">
+                        <i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn
+                    </a>
+
+                    <!-- <a href="INSTAGRAM_URL"><i class="ti ti-brand-instagram" aria-hidden="true"></i>Instagram</a> -->
+                </div>
+            </div>
+
+            <!-- Outside the container's flex row, so it sits centered on its own line. -->
+            <p class="footer-copy">&copy; 2027 Campus 2 Community</p>
+            <!-- &copy; is the HTML code for the © symbol. -->
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,495 @@
+/* ===== 1. Variables ===== */
+:root {
+    /* Colors: C2C logo and Duke/UNC colors */
+    --duke-navy: #012169;      
+    --carolina-blue: #4B9CD3;  
+    --duke-royal: #00539B;
+    --carolina-secondary: #2c5080; 
+    --midpoint-blue: #265F9E;
+    --color-accent: #F2A541;    
+    --color-text: #222222;
+    --color-bg: #ffffff;
+    --color-light:#F4F7FB;  
+    --color-muted: #52606D;      
+    --color-primary: var(--duke-navy);
+    --color-secondary: var(--carolina-blue);
+    --color-tint: #E8F1FA;
+
+    /* Fonts */
+    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: var(--font-body);  /* change later if you pick a heading font */
+
+    /* Spacing */
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+    --space-2xl: 6rem;
+    --max-width: 1150px;
+
+    /* Shape */
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 27, 90, 0.08);
+}
+
+
+/* ===== 2. Base / reset ===== */
+
+/* Make width include padding and border, so sizes are predictable */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Browsers add default margins; remove them so you control spacing */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+    margin: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+}
+
+h1,h2,h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    line-height: 1.15;
+}
+
+img {
+    max-width: 100%;   /* images never overflow their container */
+    display: block;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+
+/* ===== 3. Layout ===== */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+.section {
+    padding: var(--space-xl) 0;
+}
+
+.section-tint {
+    background-color: var(--color-light);
+}
+
+.section-title {
+    font-size: 1.9rem;
+    max-width: 20ch;
+    margin-bottom: var(--space-lg);
+}
+
+.eyebrow {
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+    color: var(--midpoint-blue);
+    letter-spacing: 0.07rem;
+    text-transform: uppercase;
+}
+
+
+/* ===== 4. Components ===== */
+
+/* --- a) Header --- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;   /* lets nav drop below logo on small screens */
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border-bottom: 1px solid var(--color-light);
+}
+
+/* logo size */
+.logo img {
+    height: 63px;
+    width: auto;
+}
+
+/* --- b) Navigation Bar --- */
+.site-nav ul {
+    list-style: none;  /* removes bullet points */
+    padding: 0;
+    flex-wrap: wrap;
+    margin: 0;
+    display: flex;
+    gap: var(--space-lg);
+    background-color: transparent;
+}
+
+/* normal look of each navigation link */
+.site-nav a {
+    position: relative;          
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+/* text color change for hover, keyboard focused, current page */
+.site-nav a:is(:hover, :focus-visible, [aria-current="page"]) {
+    color: var(--color-primary);
+}
+
+/* underline animation visible in the same condition as the above */
+.site-nav a:is(:hover, :focus-visible, [aria-current="page"])::after {
+    width: 100%;
+}
+
+/* underline bar format when shown; stays hidden until a condition meets */
+.site-nav a::after {
+    content: "";                 /* required for ::after to appear */
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;                    /* hidden at first */
+    height: 3px;
+    background-color: var(--color-secondary);
+    transition: width 0.2s ease;
+}
+
+/* underline width grows when hovered */
+.site-nav a:hover::after {
+    width: 100%;                 /* width grows from 0 to 100% on hover */
+}
+
+/* -- c) Hero Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;        
+    border-radius: 999px;            /* fully rounded "pill" shape. */
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn .ti {                          
+    transition: transform 0.2s ease;
+}
+
+.btn:hover .ti {
+    transform: translateX(3px);
+}
+
+/* primary button */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--duke-royal);
+}
+
+/* secondary button */
+.btn-secondary {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--color-tint);
+}
+
+/* --- d) Hero --- */
+.hero {
+    /* Gradient from pale blue at the top to white at the bottom.
+       The hero gets a subtle tint, and it fades smoothly into the white
+       section below with no hard edge. */
+    background: linear-gradient(180deg, var(--color-light) 0%, #fff 100%);
+    padding: var(--space-xl) 0;
+    overflow: hidden;                /* Anything sticking outside the hero gets clipped */
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1fr;      /* fr = fraction of available space. 1fr = all of it. */
+    gap: var(--space-xl);
+    align-items: center;             /* Vertically centers text and visual against each other. */
+}
+
+.hero h1 {
+    font-size: 2.6rem; /* bigger font! */
+    font-weight: 800;
+    letter-spacing: -0.02em; /* tigher space between letters */
+    margin-bottom: var(--space-md);
+}
+
+/* new line for the italicized part */
+.hero h1 em {
+    display: block; /* force onto its line */
+    color: var(--carolina-blue);
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-muted);
+    max-width: 50ch;
+    margin-bottom: var(--space-lg);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md)
+}
+
+/* hero placeholder visual */
+.hero-visual {
+    position: relative;
+    min-height: 320px;
+}
+
+.hero-circle {
+    position: absolute;
+    inset: 0;                        /* Shorthand for top/right/bottom/left: 0. */
+    margin: auto;                    /* inset: 0 + margin: auto + a fixed size =
+                                        perfectly centered absolute element. */
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;              /* 50% radius on a square = circle. */
+    background-color: var(--midpoint-blue);
+    opacity: 0.18;  
+}
+
+.hero-card {
+    position: absolute;
+    display: flex;                   /* Icon badge left, text right. */
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.25rem;
+    background-color: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);       /* The shadow makes the cards appear to float above the circle. */
+}
+
+.hero-card-up {
+    top: 23%;
+    left: 7%;
+}
+
+.hero-card-down {
+    bottom: 14%;
+    right: 6%;
+}
+
+.hero-card-title {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.hero-card-text {
+    font-size: 0.87rem;
+    color: var(--color-muted);
+    max-width: 15ch;
+}
+
+/* --- e) Icon Boxes --- */
+.icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* prevent squishing the box */
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    background-color: var(--color-tint);
+    color:var(--duke-royal);
+    font-size: 1.5rem;
+}
+
+.icon-box-accent {
+    background-color: #faefdf;
+    color: #b9710c;
+} 
+
+/* --- f) What We Do Card --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-lg);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background-color: #ffffff;
+    border: 1px solid #52606D50;
+    border-radius: var(--radius);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    font-size: 1.25rem;
+}
+
+.card p {
+    color: var(--color-muted);
+}
+
+.card-link {
+    margin-top: auto; /* line the link up at the same spot for all cards */ 
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--duke-royal);
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+/* --- g) Sponsors --- */
+.partners {
+    text-align: center;
+}
+
+.partners-logo {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    align-items: center;
+}
+
+.partners-logo img{
+    width: 200px;
+    height: auto;
+}
+
+/* --- h) Contact Us --- */
+.contactus {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    background-color: var(--color-primary);
+    border-radius: var(--radius);
+    color: white;
+}
+
+.contactus h2 {
+    color: white;
+    font-size: xx-large;
+    margin-bottom: var(--space-md);
+}
+
+.contactus p {
+    max-width: 50ch;
+    margin: 0 auto var(--space-md);
+    color: #D6E2F3;
+}
+
+.btn-light {
+    color: var(--color-primary);
+    background-color: var(--color-light);
+    margin-top: var(--space-sm);
+}
+
+/* ---  Footer --- */
+.site-footer {
+    background-color: var(--color-light);
+    padding: var(--space-lg) var(--space-md);
+    text-align: center;
+}
+
+.footer-links {
+    margin: var(--space-md) 0;
+    font-size: small;
+}
+
+.footer-links .ti {
+    margin-right: 0.4rem;
+}
+
+.footer-copy {
+    font-size: 0.875rem;
+    color: #666;
+}
+
+
+/* ===== 5. Larger screens ===== */
+
+/* Tablets and up (768px+): more breathing room, bigger section headings. */
+@media (min-width: 768px) {
+    .container {
+        padding: 0 var(--space-lg);  /* 32px side padding instead of 16px. */
+    }
+
+    .section {
+        padding: var(--space-2xl) 0; /* 96px between sections instead of 64px. */
+    }
+
+    .section-title,
+    .cta h2 {
+        font-size: 2.4rem;
+    }
+
+    /* Sticky Header to have the header there even when scrolled, but only on desktop*/
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(2px);
+    }
+}
+
+/* Laptops and up (960px+): hero switches to two columns. */
+@media (min-width: 960px) {
+    .hero {
+        padding: var(--space-2xl) 0;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1.3fr 1fr;  /* Two columns: text gets 1.3 shares of the width,
+                                              the visual gets 1 share. The text is the priority,
+                                              so it gets more room. */
+    }
+
+    .hero h1 {
+        font-size: 3.4rem;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .hero-circle {
+        width: 380px;
+        height: 380px;
+    }
+}
