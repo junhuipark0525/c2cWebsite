@@ -251,6 +251,8 @@ a {
 /* small hero heading for non-home page */
 .hero.hero-small {
     padding: 37px 0;
+    background: var(--color-light);
+
 }
 
 .hero.hero-small h1 {
