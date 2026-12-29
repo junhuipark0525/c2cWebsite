@@ -241,11 +241,27 @@ a {
     margin-bottom: var(--space-md);
 }
 
-/* new line for the italicized part */
+/* new line for the italicized part in index.html */
 .hero h1 em {
     display: block; /* force onto its line */
     color: var(--carolina-blue);
     font-weight: 700;
+}
+
+/* small hero heading for non-home page */
+.hero.hero-small {
+    padding: 37px 0;
+}
+
+.hero.hero-small h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.hero.hero-small h1 em {
+    display: inline;      /* keep it on the same line */
+    font-weight: 600;
 }
 
 .hero-subtitle {
@@ -385,6 +401,7 @@ a {
     justify-content: center;
     gap: 70px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .partners-logo img{
@@ -454,7 +471,7 @@ a {
     }
 
     .section-title,
-    .cta h2 {
+    .contactus h2 {
         font-size: 2.4rem;
     }
 
