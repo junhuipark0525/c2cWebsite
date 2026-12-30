@@ -100,7 +100,7 @@ a {
 .sm-section-title {
     font-size: 1.5rem;
     max-width: 20ch;
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-lg);
 }
 
 .eyebrow {
@@ -484,6 +484,12 @@ a {
     color: var(--color-muted);
 }
 
+.advisor-grid {
+    display: grid;
+    grid-template-columns: 1fr;          /* phones: 1 per row */
+    gap: var(--space-md);
+}
+
 /* ---  Footer --- */
 .site-footer {
     background-color: var(--color-light);
@@ -536,6 +542,10 @@ a {
     .team-grid {
         grid-template-columns: repeat(2, 1fr);   /* tablets: 2 per row */
     }
+
+    .advisor-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
 }
 
 /* Laptops and up (960px+): hero switches to two columns. */
@@ -569,5 +579,9 @@ a {
 
     .team-grid {
         grid-template-columns: repeat(4, 1fr);   /* laptops: 4 per row */
+    }
+
+    .advisor-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
