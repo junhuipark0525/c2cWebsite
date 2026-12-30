@@ -100,7 +100,7 @@ a {
 .sm-section-title {
     font-size: 1.5rem;
     max-width: 20ch;
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-md);
 }
 
 .eyebrow {
@@ -423,6 +423,11 @@ a {
     height: auto;
 }
 
+.partners-logo img:hover {
+    transform: translateY(-2px);
+    transition: ease-in-out 0.3s;
+}
+
 /* --- h) Contact Us --- */
 .contactus {
     text-align: center;
@@ -450,6 +455,35 @@ a {
     margin-top: var(--space-sm);
 }
 
+/* ===== About Us Page ===== */
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr;          /* phones: 1 per row */
+    gap: var(--space-md);
+}
+
+.team-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.team-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;                 /* every photo becomes a square */
+    object-fit: cover;                   /* crop instead of stretching */
+    border-radius: 12px;
+}
+
+.team-role {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--duke-royal);
+}
+
+.team-summary {
+    color: var(--color-muted);
+}
+
 /* ---  Footer --- */
 .site-footer {
     background-color: var(--color-light);
@@ -471,7 +505,6 @@ a {
     color: #666;
 }
 
-/* ===== About Us Page ===== */
 
 
 /* ===== Larger screens ===== */
@@ -498,6 +531,10 @@ a {
         z-index: 10;
         background-color: rgba(255, 255, 255, 0.92);
         backdrop-filter: blur(2px);
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);   /* tablets: 2 per row */
     }
 }
 
@@ -528,5 +565,9 @@ a {
 
     .two-column {
         grid-template-columns: 1fr 1fr;  
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(4, 1fr);   /* laptops: 4 per row */
     }
 }
