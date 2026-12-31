@@ -490,6 +490,15 @@ a {
     gap: var(--space-md);
 }
 
+/* ===== Blog Page ===== */
+.coming-soon {
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-size: 500%;
+    color: var(--carolina-blue);
+}
+
 /* ---  Footer --- */
 .site-footer {
     background-color: var(--color-light);
