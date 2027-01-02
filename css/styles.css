@@ -267,7 +267,19 @@ a {
 
 }
 
+.hero.hero-small2 {
+    padding: 37px 0;
+    background: linear-gradient(180deg, var(--color-light) 0%, #fff 100%);
+    overflow: hidden;    
+}
+
 .hero.hero-small h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.hero.hero-small2 h1 {
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: var(--space-sm);
